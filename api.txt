@@ -1,0 +1,359 @@
+{
+	"info": {
+		"_postman_id": "lab-four-api-collection",
+		"name": "Lab 4B - Rails API (lab_four_api)",
+		"description": "Complete CRUD API collection for lab_four_api Rails API app.\nBase URL: http://localhost:3000\n\nIncludes all CRUD operations for:\n- Users (GET /users, POST /users, GET /users/:id, PATCH /users/:id, DELETE /users/:id)\n- Posts (GET /posts, POST /posts, GET /posts/:id, PATCH /posts/:id, DELETE /posts/:id)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Users",
+			"description": "CRUD operations for Users (1:M with Posts)",
+			"item": [
+				{
+					"name": "List all Users",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/users",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["users"]
+						},
+						"description": "Retrieve a list of all users. Returns JSON array of user objects."
+					},
+					"response": []
+				},
+				{
+					"name": "Create a User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"user\": {\n    \"name\": \"Alice Johnson\",\n    \"email\": \"alice@example.com\"\n  }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/users",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["users"]
+						},
+						"description": "Create a new user. Requires name and email (unique). Returns 201 Created with new user JSON."
+					},
+					"response": []
+				},
+				{
+					"name": "Get a User by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/users/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["users", "1"]
+						},
+						"description": "Retrieve a single user by ID. Returns 200 with user JSON, or 404 if not found."
+					},
+					"response": []
+				},
+				{
+					"name": "Update a User (PATCH)",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"user\": {\n    \"name\": \"Alice Updated\",\n    \"email\": \"alice.updated@example.com\"\n  }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/users/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["users", "1"]
+						},
+						"description": "Partially update a user by ID. Returns 200 with updated user JSON."
+					},
+					"response": []
+				},
+				{
+					"name": "Update a User (PUT)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"user\": {\n    \"name\": \"Alice Full Update\",\n    \"email\": \"alice.full@example.com\"\n  }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/users/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["users", "1"]
+						},
+						"description": "Fully replace a user record by ID. Returns 200 with updated user JSON."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete a User",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/users/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["users", "1"]
+						},
+						"description": "Delete a user by ID. Also destroys associated posts (dependent: :destroy). Returns 204 No Content."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Posts",
+			"description": "CRUD operations for Posts (belongs_to User, 1:M)",
+			"item": [
+				{
+					"name": "List all Posts",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/posts",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["posts"]
+						},
+						"description": "Retrieve a list of all posts. Returns JSON array of post objects."
+					},
+					"response": []
+				},
+				{
+					"name": "Create a Post",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"post\": {\n    \"title\": \"Getting Started with Rails API\",\n    \"content\": \"Rails API mode is a lightweight version of Rails that strips unnecessary middleware for browser-based apps.\",\n    \"user_id\": 1\n  }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/posts",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["posts"]
+						},
+						"description": "Create a new post. Requires title, content, and user_id (FK to user). Returns 201 Created."
+					},
+					"response": []
+				},
+				{
+					"name": "Get a Post by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/posts/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["posts", "1"]
+						},
+						"description": "Retrieve a single post by ID. Returns 200 with post JSON, or 404 if not found."
+					},
+					"response": []
+				},
+				{
+					"name": "Update a Post (PATCH)",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"post\": {\n    \"title\": \"Updated Post Title\",\n    \"content\": \"This content has been updated via PATCH request.\"\n  }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/posts/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["posts", "1"]
+						},
+						"description": "Partially update a post by ID. Returns 200 with updated post JSON."
+					},
+					"response": []
+				},
+				{
+					"name": "Update a Post (PUT)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"post\": {\n    \"title\": \"Fully Replaced Post\",\n    \"content\": \"This is a full replacement of the post via PUT.\",\n    \"user_id\": 1\n  }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/posts/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["posts", "1"]
+						},
+						"description": "Fully replace a post record by ID. Returns 200 with updated post JSON."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete a Post",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/posts/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["posts", "1"]
+						},
+						"description": "Delete a post by ID. Returns 204 No Content on success."
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:3000",
+			"type": "string"
+		}
+	]
+}
